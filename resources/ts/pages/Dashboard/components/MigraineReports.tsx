@@ -93,15 +93,15 @@ export default function MigraineReports() {
                 <form className="migraine-reports__email" onSubmit={(event) => void emailReport(event)}>
                     <h3><Mail size={18}/>{dashboardT('send_report', 'Email report')}</h3>
                     <div className="migraine-reports__recipient">
-                        <label><input type="radio" name="recipient" checked={recipient === 'self'} onChange={() => setRecipient('self')}/>{dashboardT('to_your_email', 'Send to your email')}</label>
-                        <label><input type="radio" name="recipient" checked={recipient === 'doctor'} onChange={() => setRecipient('doctor')}/>{dashboardT('to_docs_email', 'Send to doctor')}</label>
+                        <label><input type="radio" name="recipient" checked={recipient === 'self'} onChange={() => setRecipient('self')}/>{dashboardT('statistic_specific.to_your_email', 'Send to your email')}</label>
+                        <label><input type="radio" name="recipient" checked={recipient === 'doctor'} onChange={() => setRecipient('doctor')}/>{dashboardT('statistic_specific.to_docs_email', 'Send to doctor')}</label>
                     </div>
                     {recipient === 'doctor' && <div className="migraine-reports__doctor-fields">
-                        <label>{dashboardT('doctor_email', 'Doctor email')}<input required type="email" value={doctorEmail} onChange={(event) => setDoctorEmail(event.target.value)}/></label>
-                        <label>{dashboardT('user_name', 'Your first name')}<input value={userName} onChange={(event) => setUserName(event.target.value)}/></label>
-                        <label>{dashboardT('user_lastname', 'Your last name')}<input value={userLastname} onChange={(event) => setUserLastname(event.target.value)}/></label>
+                        <label>{dashboardT('statistic_specific.doctor_email', 'Doctor email')}<input required type="email" value={doctorEmail} onChange={(event) => setDoctorEmail(event.target.value)}/></label>
+                        <label>{dashboardT('statistic_specific.user_name', 'Your first name')}<input value={userName} onChange={(event) => setUserName(event.target.value)}/></label>
+                        <label>{dashboardT('statistic_specific.user_lastname', 'Your last name')}<input value={userLastname} onChange={(event) => setUserLastname(event.target.value)}/></label>
                     </div>}
-                    <button type="submit" disabled={busy}><Download size={17}/>{busy ? dashboardT('sending', 'Working…') : dashboardT('send', 'Send')}</button>
+                    <button type="submit" disabled={busy}><Download size={17}/>{busy ? dashboardT('sending', 'Working…') : dashboardT('statistic_specific.send', 'Send')}</button>
                 </form>
             </aside>
         </div>}
