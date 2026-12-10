@@ -34,6 +34,7 @@ return [
         'periods' => ['month' => 'This month', '3months' => 'Last 3 months', 'year' => 'Last year'],
         'columns' => ['Date', 'Pain Level', 'Duration', 'Symptoms', 'Triggers', 'Medications', 'Notes'],
     ],
+    'report_profile' => ['name' => 'First name', 'lastname' => 'Last name'],
     'monthly_stats' => 'Monthly Stats',
     'triggers_stats' => 'Triggers Stats',
     'details' => 'Basic information',

@@ -35,7 +35,7 @@ class DownloadExcelAction
         $rows = $this->export->prepareData($user, $data->period);
 
         return Excel::download(
-            new ExcelExportService($rows),
+            new ExcelExportService($rows, $user->name, $user->lastname, app()->getLocale()),
             'migraine-report-'.now()->format('Y-m-d_His').'.xlsx',
         );
     }

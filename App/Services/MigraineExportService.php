@@ -48,6 +48,14 @@ readonly class MigraineExportService
 
         return Attack::forUser($user->id)
             ->whereBetween('start_time', [$startDate, $endDate])
+            ->with([
+                'symptoms.translations',
+                'triggers.translations',
+                'meds.translations',
+                'userSymptoms',
+                'userTriggers',
+                'userMeds',
+            ])
             ->get();
     }
 
@@ -89,7 +97,7 @@ readonly class MigraineExportService
 
         $duration = $attack->start_time->diff($attack->end_time);
 
-        return sprintf('%dh %dm',
+        return \sprintf('%dh %dm',
             $duration->h + ($duration->days * 24),
             $duration->i
         );

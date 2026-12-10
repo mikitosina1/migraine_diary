@@ -8,10 +8,10 @@ use Modules\MigraineDiary\App\Repositories\AttackRepository;
 /**
  * Application action that marks an attack as ended and returns it with relations loaded.
  */
-class EndAttackAction
+readonly class EndAttackAction
 {
     public function __construct(
-        private readonly AttackRepository $attacks,
+        private AttackRepository $attacks,
     ) {}
 
     /**

@@ -9,7 +9,7 @@ class DateRangeService
     public function getRange(string $period): array
     {
         return match ($period) {
-            'month' => $this->getLastMonth(1),
+            'month' => $this->getLastMonth(),
             '3months' => $this->getLast3Months(),
             'year' => $this->getLastYear(),
             default => $this->getLastMonth()
