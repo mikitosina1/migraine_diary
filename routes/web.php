@@ -17,11 +17,17 @@ use Modules\MigraineDiary\App\Http\Controllers\MigraineDiaryStatisticController;
 |
 */
 
+Route::get('/old/migraine-diary', [MigraineDiaryController::class, 'index'])
+    ->middleware(['web', 'auth'])
+    ->name('user.migraine-diary.resource.index');
+
 Route::middleware(['web', 'auth'])
     ->prefix('migraine-diary')
     ->name('user.migraine-diary.')
     ->group(function () {
-        Route::resource('/', MigraineDiaryController::class)->names('resource');
+        Route::resource('/', MigraineDiaryController::class)
+            ->except(['index'])
+            ->names('resource');
 
         Route::get('/translations', [MigraineDiaryController::class, 'getTranslations']);
 
