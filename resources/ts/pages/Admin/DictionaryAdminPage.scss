@@ -1,0 +1,102 @@
+.migraine-dictionary-admin {
+    width: min(100% - 32px, var(--content-max-width));
+    margin: 0 auto;
+    color: var(--color-text);
+}
+
+.migraine-dictionary-admin__header,
+.migraine-dictionary-admin__item,
+.migraine-dictionary-admin__form-actions,
+.migraine-dictionary-admin__item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.migraine-dictionary-admin__header { margin-bottom: 24px; }
+.migraine-dictionary-admin__header h1 { margin: 0 0 6px; }
+.migraine-dictionary-admin__header p { margin: 0; color: var(--color-text-muted); }
+
+.migraine-dictionary-admin button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 7px 12px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font: inherit;
+}
+
+.migraine-dictionary-admin button:focus-visible,
+.migraine-dictionary-admin input:focus-visible,
+.migraine-dictionary-admin textarea:focus-visible {
+    outline: 2px solid var(--color-focus-ring, var(--color-primary));
+    outline-offset: 2px;
+}
+
+.migraine-dictionary-admin .migraine-dictionary-admin__primary {
+    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.migraine-dictionary-admin__tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.migraine-dictionary-admin__tabs button.is-active {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.migraine-dictionary-admin__list { display: flex; flex-direction: column; }
+.migraine-dictionary-admin__item { padding: 14px 0; border-bottom: 1px solid var(--color-border); }
+.migraine-dictionary-admin__item > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.migraine-dictionary-admin__item code,
+.migraine-dictionary-admin__item span { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.migraine-dictionary-admin__item-actions button { min-width: 38px; padding: 7px; }
+.migraine-dictionary-admin__item-actions button:last-child { color: var(--color-danger); }
+
+.migraine-dictionary-admin__form {
+    margin: 20px 0 24px;
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.migraine-dictionary-admin__form h2 { margin: 0 0 16px; font-size: var(--font-size-lg); }
+.migraine-dictionary-admin__form label { display: flex; flex-direction: column; gap: 6px; font-size: var(--font-size-sm); font-weight: 600; }
+.migraine-dictionary-admin__form input,
+.migraine-dictionary-admin__form textarea {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    color: var(--color-text);
+    background: var(--color-surface-active);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+}
+.migraine-dictionary-admin__form textarea { min-height: 76px; resize: vertical; }
+.migraine-dictionary-admin__translations { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.migraine-dictionary-admin__translations fieldset { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.migraine-dictionary-admin__translations legend { padding: 0 5px; font-size: var(--font-size-xs); font-weight: 700; }
+.migraine-dictionary-admin__form-actions { justify-content: flex-end; }
+.migraine-dictionary-admin__error { color: var(--color-danger); }
+
+@media (max-width: 560px) {
+    .migraine-dictionary-admin__header { align-items: flex-start; flex-direction: column; }
+    .migraine-dictionary-admin__item { align-items: flex-start; }
+    .migraine-dictionary-admin__item > div:first-child { flex-direction: column; gap: 4px; }
+}
