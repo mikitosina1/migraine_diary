@@ -59,8 +59,8 @@ export default function MigraineAttackList({onSelectAttack, refreshToken, onChan
         {loading ? <p className="migraine-attack-list__empty">{dashboardT('loading', 'Loading')}…</p> : attacks.length === 0 ? <p className="migraine-attack-list__empty">{dashboardT('no_rec_found', 'No attacks found.')}</p> :
             <div className="migraine-attack-list__items">{attacks.map((attack) => <article className="migraine-attack-list__item" key={attack.id}>
                 <button type="button" className="migraine-attack-list__open" onClick={() => onSelectAttack(attack)}>
-                    <span className="migraine-attack-list__date"><CalendarClock size={17}/>{attack.start_time ? new Intl.DateTimeFormat(dashboardLocale(), {dateStyle: 'medium', timeStyle: 'short'}).format(new Date(attack.start_time)) : '—'}</span>
-                    <span className="migraine-attack-list__pain">{dashboardT('pain_level', 'Pain level')}: {attack.pain_level ?? '—'}/10</span>
+                    <span className="migraine-attack-list__date"><CalendarClock size={17}/>{attack.start_time ? new Intl.DateTimeFormat(dashboardLocale(), {dateStyle: 'medium', timeStyle: 'short'}).format(new Date(attack.start_time)) : '-'}</span>
+                    <span className="migraine-attack-list__pain">{dashboardT('pain_level', 'Pain level')}: {attack.pain_level ?? '-'}/10</span>
                     <span className="migraine-attack-list__status">{attack.is_active ? dashboardT('active_attack', 'Active attack') : attack.end_time ? `${dashboardT('ended', 'Ended')} ${new Intl.DateTimeFormat(dashboardLocale(), {dateStyle: 'short', timeStyle: 'short'}).format(new Date(attack.end_time))}` : ''}</span>
                 </button>
                 <button type="button" className="migraine-attack-list__delete" disabled={deletingId === attack.id} aria-label={dashboardT('delete', 'Delete')} onClick={(event) => void removeAttack(event, attack)}><Trash2 size={17}/></button>

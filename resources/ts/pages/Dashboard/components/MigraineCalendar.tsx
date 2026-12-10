@@ -86,8 +86,8 @@ export default function MigraineCalendar({onSelectAttack, refreshToken}: Props) 
                     </div>
                     {selectedAttacks.length === 0 ? <div className="migraine-calendar__empty-day">{dashboardT('no_attacks_on_day', 'No attacks on this day.')}</div> :
                         <div className="migraine-calendar__attack-list">{selectedAttacks.map((attack) => <button type="button" className="migraine-calendar__attack" key={attack.id} onClick={() => onSelectAttack(attack)}>
-                            <span className="migraine-calendar__attack-time">{attack.start_time ? new Intl.DateTimeFormat(dashboardLocale(), {hour: '2-digit', minute: '2-digit'}).format(new Date(attack.start_time)) : '—'}</span>
-                            <span className="migraine-calendar__attack-pain">{dashboardT('pain_level', 'Pain level')} <strong>{attack.pain_level ?? '—'}/10</strong></span>
+                            <span className="migraine-calendar__attack-time">{attack.start_time ? new Intl.DateTimeFormat(dashboardLocale(), {hour: '2-digit', minute: '2-digit'}).format(new Date(attack.start_time)) : '-'}</span>
+                            <span className="migraine-calendar__attack-pain">{dashboardT('pain_level', 'Pain level')} <strong>{attack.pain_level ?? '-'}/10</strong></span>
                             <span className="migraine-calendar__attack-status">{attack.is_active ? dashboardT('active_attack', 'Active attack') : dashboardT('attack_details', 'Attack details')}</span>
                         </button>)}</div>
                     }

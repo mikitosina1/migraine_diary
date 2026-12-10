@@ -73,8 +73,8 @@ export default function MigraineReports() {
             <section className="migraine-reports__analysis">
                 <div className="migraine-reports__summary">
                     <article><span>{dashboardT('total_attacks', 'Total attacks')}</span><strong>{statistics.summary.total_attacks}</strong></article>
-                    <article><span>{dashboardT('average_pain', 'Average pain')}</span><strong>{statistics.summary.average_pain_level ?? '—'}<small>/10</small></strong></article>
-                    <article><span>{dashboardT('maximum_pain', 'Maximum pain')}</span><strong>{statistics.summary.max_pain_level ?? '—'}<small>/10</small></strong></article>
+                    <article><span>{dashboardT('average_pain', 'Average pain')}</span><strong>{statistics.summary.average_pain_level ?? '-'}<small>/10</small></strong></article>
+                    <article><span>{dashboardT('maximum_pain', 'Maximum pain')}</span><strong>{statistics.summary.max_pain_level ?? '-'}<small>/10</small></strong></article>
                 </div>
                 <div className="migraine-reports__chart" aria-label={dashboardT('attack_frequency', 'Attack frequency')}>
                     {statistics.chart.map((point, index) => {
