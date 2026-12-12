@@ -86,7 +86,10 @@ class MigraineDiaryServiceProvider extends ServiceProvider
      */
     protected function registerConfig(): void
     {
-        $this->publishes([module_path($this->moduleName, 'config/config.php') => config_path($this->moduleNameLower.'.php')], 'config');
+        $this->publishes(
+            [module_path($this->moduleName, 'config/config.php') => config_path($this->moduleNameLower.'.php')],
+            'config'
+        );
         $this->mergeConfigFrom(module_path($this->moduleName, 'config/config.php'), $this->moduleNameLower);
     }
 
@@ -102,7 +105,13 @@ class MigraineDiaryServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom(array_merge($this->getPublishableViewPaths(), [$sourcePath]), $this->moduleNameLower);
 
-        $componentNamespace = str_replace('/', '\\', config('modules.namespace').'\\'.$this->moduleName.'\\'.config('modules.paths.generator.component-class.path'));
+        $componentNamespace = str_replace(
+            '/',
+            '\\',
+            config('modules.namespace').'\\'.$this->moduleName.'\\'.config(
+                'modules.paths.generator.component-class.path'
+            )
+        );
         Blade::componentNamespace($componentNamespace, $this->moduleNameLower);
     }
 

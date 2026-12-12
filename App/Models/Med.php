@@ -36,9 +36,11 @@ class Med extends Model
     {
         $locale = session('locale') ?? app()->getLocale() ?? $locale;
 
-        return self::with(['translations' => function ($query) use ($locale) {
-            $query->where('locale', $locale);
-        }])->get()->map(function ($item) {
+        return self::with([
+            'translations' => function ($query) use ($locale) {
+                $query->where('locale', $locale);
+            }
+        ])->get()->map(function ($item) {
             return [
                 'id' => $item->id,
                 'code' => $item->code,

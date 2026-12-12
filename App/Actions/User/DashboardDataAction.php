@@ -15,11 +15,12 @@ use Modules\MigraineDiary\App\Services\StatisticService;
 readonly class DashboardDataAction
 {
     public function __construct(
-        private AttackRepository    $attacks,
-        private DictionaryService   $dictionaryService,
-        private StatisticService    $statisticService,
+        private AttackRepository $attacks,
+        private DictionaryService $dictionaryService,
+        private StatisticService $statisticService,
         private AttackFilterService $filterService,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array{
@@ -36,7 +37,10 @@ readonly class DashboardDataAction
             'active_attack' => $this->attacks->getActiveAttackForUser($userId),
             'recent_attacks' => $this->attacks->getLastRecentAttacks($userId),
             'dictionaries' => $this->dictionaryService->getForUser($userId),
-            'statistics' => $this->statisticService->getSummary($userId, $this->filterService->getFilteredAttacks($userId)),
+            'statistics' => $this->statisticService->getSummary(
+                $userId,
+                $this->filterService->getFilteredAttacks($userId)
+            ),
             'meta' => [
                 'locale' => app()->getLocale(),
             ],

@@ -35,7 +35,7 @@ class ReportExportRequest extends FormRequest
      */
     public function toData(): ReportExportData
     {
-        $range = $this->filled('period') ? (string) $this->input('period') : 'month';
+        $range = $this->filled('period') ? (string)$this->input('period') : 'month';
 
         return ReportExportData::fromRange($range);
     }

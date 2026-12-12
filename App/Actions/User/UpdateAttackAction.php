@@ -14,11 +14,13 @@ class UpdateAttackAction
 {
     public function __construct(
         private readonly AttackService $attackService,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  Attack  $attack  Attack model to update.
      * @param  UpdateAttackData  $data  Validated changes to apply.
+     *
      * @return Attack Fresh attack instance with symptoms, triggers, and meds relations.
      *
      * @throws Throwable

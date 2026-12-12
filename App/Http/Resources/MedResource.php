@@ -22,7 +22,7 @@ class MedResource extends JsonResource
             'id' => $this->id,
             'code' => $this->code,
             'name' => $this->translatedName(),
-            'dosage' => $this->whenPivotLoaded('migraine_attack_med', fn () => $this->pivot->dosage),
+            'dosage' => $this->whenPivotLoaded('migraine_attack_med', fn() => $this->pivot->dosage),
             'translations' => TranslationResource::collection($this->whenLoaded('translations')),
         ];
     }
@@ -32,7 +32,7 @@ class MedResource extends JsonResource
      */
     private function translatedName(): string
     {
-        if (! $this->relationLoaded('translations')) {
+        if (!$this->relationLoaded('translations')) {
             return $this->code;
         }
 

@@ -12,7 +12,8 @@ class DeleteAttackAction
 {
     public function __construct(
         private readonly AttackRepository $attacks,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  Attack  $attack  Attack model to delete permanently.

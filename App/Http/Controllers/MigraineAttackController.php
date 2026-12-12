@@ -31,7 +31,8 @@ class MigraineAttackController extends Controller
         private readonly UserSymptomRepository $userSymptomRepo,
         private readonly UserTriggerRepository $userTriggerRepo,
         private readonly UserMedRepository $userMedRepo
-    ) {}
+    ) {
+    }
 
     public function index(): View
     {
@@ -87,6 +88,7 @@ class MigraineAttackController extends Controller
 
     /**
      * Update the specified resource in storage.
+     *
      * @throws Throwable
      */
     public function update(UpdateAttackRequest $request, Attack $attack): JsonResponse

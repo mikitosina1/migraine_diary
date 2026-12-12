@@ -15,6 +15,7 @@ class StatisticService
      * Active attack and "attacks this week" stay calendar-based and ignore range/pain filters.
      *
      * @param  Collection<int, Attack>  $filteredAttacks
+     *
      * @return array{
      *     period: string,
      *     total_attacks: int,
@@ -28,7 +29,7 @@ class StatisticService
     {
         $avgPain = $filteredAttacks->avg('pain_level');
         if ($avgPain !== null) {
-            $avgPain = round((float) $avgPain, 2);
+            $avgPain = round((float)$avgPain, 2);
         }
 
         $maxPain = $filteredAttacks->max('pain_level');
@@ -41,7 +42,7 @@ class StatisticService
                 ->whereNull('end_time')
                 ->exists(),
             'average_pain_level' => $avgPain,
-            'max_pain_level' => $maxPain !== null ? (int) $maxPain : null,
+            'max_pain_level' => $maxPain !== null ? (int)$maxPain : null,
             'attacks_this_week' => Attack::query()
                 ->where('user_id', $userId)
                 ->whereBetween('start_time', [

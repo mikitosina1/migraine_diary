@@ -14,11 +14,13 @@ readonly class CreateAttackAction
 {
     public function __construct(
         private AttackService $attackService,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  CreateAttackData  $data  Validated input for the new attack.
      * @param  int  $userId  Owner user identifier.
+     *
      * @return Attack Persisted attack as returned by the service layer.
      *
      * @throws Throwable

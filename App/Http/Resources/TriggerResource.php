@@ -31,7 +31,7 @@ class TriggerResource extends JsonResource
      */
     private function translatedName(): string
     {
-        if (! $this->relationLoaded('translations')) {
+        if (!$this->relationLoaded('translations')) {
             return $this->code;
         }
 

@@ -29,13 +29,15 @@ class AttackController extends Controller
 {
     public function __construct(
         private readonly AttackRepository $attacks,
-    ) {}
+    ) {
+    }
 
     /**
      * List all attacks for the current user.
      *
-     * @param AttackFilterRequest $request
-     * @param AttackFilterService $filterService
+     * @param  AttackFilterRequest  $request
+     * @param  AttackFilterService  $filterService
+     *
      * @return AnonymousResourceCollection<int, AttackResource>
      */
     public function index(
@@ -55,8 +57,10 @@ class AttackController extends Controller
 
     /**
      * Store a newly created attack.
-     * @param StoreAttackRequest $request
-     * @param CreateAttackAction $action
+     *
+     * @param  StoreAttackRequest  $request
+     * @param  CreateAttackAction  $action
+     *
      * @return AttackResource
      * @throws Throwable
      */
@@ -73,7 +77,9 @@ class AttackController extends Controller
 
     /**
      * Display the specified attack if it belongs to the current user.
-     * @param Attack $attack
+     *
+     * @param  Attack  $attack
+     *
      * @return AttackResource
      */
     public function show(
@@ -89,9 +95,10 @@ class AttackController extends Controller
     /**
      * Update the specified attack.
      *
-     * @param UpdateAttackRequest $request
-     * @param Attack $attack
-     * @param UpdateAttackAction $action
+     * @param  UpdateAttackRequest  $request
+     * @param  Attack  $attack
+     * @param  UpdateAttackAction  $action
+     *
      * @return AttackResource
      * @throws Throwable
      */
@@ -112,8 +119,9 @@ class AttackController extends Controller
     /**
      * Remove the specified attack.
      *
-     * @param Attack $attack
-     * @param DeleteAttackAction $action
+     * @param  Attack  $attack
+     * @param  DeleteAttackAction  $action
+     *
      * @return JsonResponse
      */
     public function destroy(
@@ -132,8 +140,9 @@ class AttackController extends Controller
     /**
      * Mark the attack as ended (sets end time via repository / action pipeline).
      *
-     * @param Attack $attack
-     * @param EndAttackAction $action
+     * @param  Attack  $attack
+     * @param  EndAttackAction  $action
+     *
      * @return AttackResource
      */
     public function end(
@@ -166,15 +175,15 @@ class AttackController extends Controller
     /**
      * Return the authenticated user's attacks for a calendar month (YYYY-MM).
      *
-     * @param CalendarAttackRequest $request
-     * @param CalendarAttacksAction $action
+     * @param  CalendarAttackRequest  $request
+     * @param  CalendarAttacksAction  $action
+     *
      * @return AnonymousResourceCollection
      */
     public function calendar(
         CalendarAttackRequest $request,
         CalendarAttacksAction $action
-    ): AnonymousResourceCollection
-    {
+    ): AnonymousResourceCollection {
         $this->authorize('viewAny', Attack::class);
 
         $attacks = $action->execute(auth()->id(), $request->getMonth());

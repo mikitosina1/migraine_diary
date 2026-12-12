@@ -21,7 +21,7 @@ class UserMedResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'dosage' => $this->whenPivotLoaded('migraine_attack_user_med', fn () => $this->pivot->dosage, $this->dosage),
+            'dosage' => $this->whenPivotLoaded('migraine_attack_user_med', fn() => $this->pivot->dosage, $this->dosage),
             'description' => $this->description,
         ];
     }

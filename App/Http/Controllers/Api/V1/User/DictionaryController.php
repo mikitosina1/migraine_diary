@@ -15,8 +15,9 @@ class DictionaryController extends Controller
     /**
      * Return symptoms, triggers, medications (catalog + user-defined) for the authenticated user.
      *
-     * @param Request $request
-     * @param DictionaryService $dictionaryService
+     * @param  Request  $request
+     * @param  DictionaryService  $dictionaryService
+     *
      * @return DictionaryResource
      */
     public function __invoke(

@@ -29,11 +29,12 @@ readonly class AttackService
      * @param  UserMedRepository  $userMedRepository  Repository for user medications
      */
     public function __construct(
-        private AttackRepository      $attackRepository,
+        private AttackRepository $attackRepository,
         private UserSymptomRepository $userSymptomRepository,
         private UserTriggerRepository $userTriggerRepository,
-        private UserMedRepository     $userMedRepository
-    ) {}
+        private UserMedRepository $userMedRepository
+    ) {
+    }
 
     /**
      * Creates a new migraine attack
@@ -52,6 +53,7 @@ readonly class AttackService
      *                       - userMeds: array of user medication IDs (optional)
      *                       - userMedsNew: array of new user medications (optional)
      * @param  int  $userId  User ID
+     *
      * @return Attack Created attack
      *
      * @throws Throwable

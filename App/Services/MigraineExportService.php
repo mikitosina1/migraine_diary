@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Modules\MigraineDiary\App\Models\Attack;
 
+use function sprintf;
+
 /**
  * Prepares migraine attack data for report exports.
  *
@@ -19,13 +21,15 @@ readonly class MigraineExportService
      */
     public function __construct(
         private DateRangeService $dateRangeService
-    ) {}
+    ) {
+    }
 
     /**
      * Build flat report rows for the given user and period.
      *
      * @param  User  $user  Report owner.
      * @param  string  $period  Supported period key: month, 3months, or year.
+     *
      * @return list<array<string, mixed>>
      */
     public function prepareData(User $user, string $period = 'month'): array
@@ -40,6 +44,7 @@ readonly class MigraineExportService
      *
      * @param  User  $user  Report owner.
      * @param  string  $period  Supported period key: month, 3months, or year.
+     *
      * @return Collection<int, Attack>
      */
     public function getData(User $user, string $period = 'month'): Collection
@@ -63,6 +68,7 @@ readonly class MigraineExportService
      * Convert attack models into export rows.
      *
      * @param  Collection<int, Attack>  $attacks
+     *
      * @return list<array<string, mixed>>
      */
     private function formatDataForExcel(Collection $attacks): array
@@ -91,13 +97,14 @@ readonly class MigraineExportService
      */
     private function getDuration(Attack $attack): string
     {
-        if (! $attack->end_time) {
+        if (!$attack->end_time) {
             return 'In progress';
         }
 
         $duration = $attack->start_time->diff($attack->end_time);
 
-        return \sprintf('%dh %dm',
+        return sprintf(
+            '%dh %dm',
             $duration->h + ($duration->days * 24),
             $duration->i
         );

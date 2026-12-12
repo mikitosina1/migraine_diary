@@ -36,12 +36,13 @@ readonly class CreateAttackData
         public array $meds,
         public array $userMeds,
         public array $userMedsNew,
-    ) {}
+    ) {
+    }
 
     /**
      * Create DTO from validated request payload.
      *
-     * @param array{
+     * @param  array{
      *     start_time: string,
      *     pain_level: int,
      *     notes: ?string,
@@ -54,13 +55,13 @@ readonly class CreateAttackData
      *     meds: array<int>,
      *     userMeds: array<int>,
      *     userMedsNew: array<string>
-     * } $data
+     * }  $data
      */
     public static function fromArray(array $data): self
     {
         return new self(
             startTime: $data['start_time'],
-            painLevel: (int) $data['pain_level'],
+            painLevel: (int)$data['pain_level'],
             notes: $data['notes'] ?? null,
             symptoms: $data['symptoms'],
             userSymptoms: $data['userSymptoms'],

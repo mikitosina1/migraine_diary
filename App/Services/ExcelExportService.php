@@ -13,17 +13,18 @@ readonly class ExcelExportService implements FromArray, WithStyles
         private string $firstName = '',
         private string $lastName = '',
         private string $locale = 'en',
-    ) {}
+    ) {
+    }
 
     public function array(): array
     {
         $profile = trans('migrainediary::migraine_diary.report_profile', [], $this->locale);
-        if (! is_array($profile)) {
+        if (!is_array($profile)) {
             $profile = [];
         }
 
         $headings = trans('migrainediary::migraine_diary.pdf_report.columns', [], $this->locale);
-        if (! is_array($headings)) {
+        if (!is_array($headings)) {
             $headings = ['Date', 'Pain Level', 'Duration', 'Symptoms', 'Triggers', 'Medications', 'Notes'];
         }
 

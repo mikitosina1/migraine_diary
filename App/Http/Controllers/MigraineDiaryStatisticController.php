@@ -37,7 +37,9 @@ class MigraineDiaryStatisticController extends Controller
     /**
      * Download data in PDF format
      */
-    public function pdfDownload() {}
+    public function pdfDownload()
+    {
+    }
 
     /**
      * Send data to email
@@ -53,7 +55,6 @@ class MigraineDiaryStatisticController extends Controller
                 'success' => true,
                 'message' => trans('migrainediary::migraine_diary.email_sent_success'),
             ]);
-
         } catch (\Exception $e) {
             Log::error('Email send error: '.$e->getMessage(), [
                 'user_id' => auth()->id(),

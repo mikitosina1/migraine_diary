@@ -83,6 +83,14 @@ class UpdateAttackRequest extends FormRequest
     }
 
     /**
+     * Map validated request input to an update-attack DTO for actions / services.
+     */
+    public function toData(): UpdateAttackData
+    {
+        return UpdateAttackData::fromArray($this->validated());
+    }
+
+    /**
      * Prepare the data for validation.
      */
     protected function prepareForValidation(): void
@@ -98,13 +106,5 @@ class UpdateAttackRequest extends FormRequest
             'userTriggers' => $this->userTriggers ?: [],
             'userTriggersNew' => $this->userTriggersNew ?: [],
         ]);
-    }
-
-    /**
-     * Map validated request input to an update-attack DTO for actions / services.
-     */
-    public function toData(): UpdateAttackData
-    {
-        return UpdateAttackData::fromArray($this->validated());
     }
 }

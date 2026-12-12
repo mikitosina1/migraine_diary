@@ -21,8 +21,9 @@ class ReportController extends Controller
     /**
      * Send a migraine report to the authenticated user or doctor.
      *
-     * @param SendEmailRequest $request
-     * @param SendEmailAction $action
+     * @param  SendEmailRequest  $request
+     * @param  SendEmailAction  $action
+     *
      * @return JsonResponse
      */
     public function sendEmail(
@@ -41,8 +42,9 @@ class ReportController extends Controller
     /**
      * Download the authenticated user's migraine report as an Excel file.
      *
-     * @param ReportExportRequest $request
-     * @param DownloadExcelAction $action
+     * @param  ReportExportRequest  $request
+     * @param  DownloadExcelAction  $action
+     *
      * @return BinaryFileResponse
      * @throws Exception
      */
@@ -56,8 +58,9 @@ class ReportController extends Controller
     /**
      * Download the authenticated user's migraine report as a PDF file.
      *
-     * @param ReportExportRequest $request
-     * @param DownloadPdfAction $action
+     * @param  ReportExportRequest  $request
+     * @param  DownloadPdfAction  $action
+     *
      * @return Response
      */
     public function downloadPdf(

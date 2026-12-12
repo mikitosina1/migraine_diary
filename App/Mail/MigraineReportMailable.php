@@ -18,7 +18,8 @@ class MigraineReportMailable extends Mailable
         public string $period,
         public string $userName,
         public string $userLastname
-    ) {}
+    ) {
+    }
 
     /**
      * Build the message.

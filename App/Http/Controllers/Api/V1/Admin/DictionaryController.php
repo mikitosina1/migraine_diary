@@ -23,7 +23,8 @@ class DictionaryController extends Controller
 {
     /**
      * List all dictionaries
-     * @param ListAllDictionaryEntitiesAction $action
+     *
+     * @param  ListAllDictionaryEntitiesAction  $action
      *
      * @return DictionaryResource
      */
@@ -38,8 +39,8 @@ class DictionaryController extends Controller
     /**
      * List selected category dictionary
      *
-     * @param ListDictionaryEntitiesAction $action
-     * @param string $type symptoms | meds | triggers
+     * @param  ListDictionaryEntitiesAction  $action
+     * @param  string  $type  symptoms | meds | triggers
      *
      * @return AnonymousResourceCollection
      */
@@ -55,9 +56,9 @@ class DictionaryController extends Controller
     /**
      * Shows selected entity
      *
-     * @param ShowDictionaryEntityAction $action
-     * @param string $type symptoms | meds | triggers
-     * @param int $id selected item
+     * @param  ShowDictionaryEntityAction  $action
+     * @param  string  $type  symptoms | meds | triggers
+     * @param  int  $id  selected item
      *
      * @return DictionaryEntityResource
      */
@@ -72,9 +73,9 @@ class DictionaryController extends Controller
     }
 
     /**
-     * @param StoreEntityRequest $request validator
-     * @param CreateDictionaryEntityAction $action
-     * @param string $type symptoms | meds | triggers
+     * @param  StoreEntityRequest  $request  validator
+     * @param  CreateDictionaryEntityAction  $action
+     * @param  string  $type  symptoms | meds | triggers
      *
      * @return DictionaryEntityResource
      */
@@ -89,10 +90,10 @@ class DictionaryController extends Controller
     }
 
     /**
-     * @param PatchEntityRequest $request
-     * @param PatchDictionaryEntityAction $action
-     * @param string $type symptoms | meds | triggers
-     * @param int $id
+     * @param  PatchEntityRequest  $request
+     * @param  PatchDictionaryEntityAction  $action
+     * @param  string  $type  symptoms | meds | triggers
+     * @param  int  $id
      *
      * @return DictionaryEntityResource
      */
@@ -108,9 +109,9 @@ class DictionaryController extends Controller
     }
 
     /**
-     * @param DeleteDictionaryEntityAction $action
-     * @param string $type symptoms | meds | triggers
-     * @param int $id
+     * @param  DeleteDictionaryEntityAction  $action
+     * @param  string  $type  symptoms | meds | triggers
+     * @param  int  $id
      *
      * @return JsonResponse
      */

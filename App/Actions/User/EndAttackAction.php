@@ -12,10 +12,12 @@ readonly class EndAttackAction
 {
     public function __construct(
         private AttackRepository $attacks,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  Attack  $attack  Attack to close in the diary.
+     *
      * @return Attack Refreshed attack with symptoms, triggers, and meds relations.
      */
     public function execute(Attack $attack): Attack

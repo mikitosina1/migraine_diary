@@ -16,7 +16,8 @@ class SendEmailAction
      */
     public function __construct(
         private readonly MigraineEmailService $email,
-    ) {}
+    ) {
+    }
 
     /**
      * Send the report according to validated email delivery options.

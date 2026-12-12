@@ -12,7 +12,8 @@ readonly class AttackFilterService
 {
     public function __construct(
         private DateRangeService $dateRangeService
-    ) {}
+    ) {
+    }
 
     /**
      * @return Collection<int, Attack>
@@ -38,7 +39,7 @@ readonly class AttackFilterService
     private function applyPainLevelFilter($query, string $painLevel): void
     {
         if ($painLevel !== 'all') {
-            $query->where('pain_level', (int) $painLevel);
+            $query->where('pain_level', (int)$painLevel);
         }
     }
 

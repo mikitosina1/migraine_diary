@@ -25,19 +25,20 @@ class SendReportEmailData
         public readonly ?string $userName,
         public readonly ?string $userLastname,
         public readonly array $formats,
-    ) {}
+    ) {
+    }
 
     /**
      * Create DTO from validated request payload.
      *
-     * @param array{
+     * @param  array{
      *     recipient_type: string,
      *     period: string,
      *     doctor_email?: ?string,
      *     user_name?: ?string,
      *     user_lastname?: ?string,
      *     formats?: ?array<int, string>
-     * } $data
+     * }  $data
      */
     public static function fromValidated(array $data): self
     {

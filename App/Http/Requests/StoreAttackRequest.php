@@ -97,6 +97,14 @@ class StoreAttackRequest extends FormRequest
     }
 
     /**
+     * Map validated request input to a create-attack DTO for actions / services.
+     */
+    public function toData(): CreateAttackData
+    {
+        return CreateAttackData::fromArray($this->validated());
+    }
+
+    /**
      * Prepare the data for validation.
      */
     protected function prepareForValidation(): void
@@ -112,13 +120,5 @@ class StoreAttackRequest extends FormRequest
             'userTriggers' => $this->userTriggers ?: [],
             'userTriggersNew' => $this->userTriggersNew ?: [],
         ]);
-    }
-
-    /**
-     * Map validated request input to a create-attack DTO for actions / services.
-     */
-    public function toData(): CreateAttackData
-    {
-        return CreateAttackData::fromArray($this->validated());
     }
 }

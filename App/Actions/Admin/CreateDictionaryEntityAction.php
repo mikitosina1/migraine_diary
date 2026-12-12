@@ -9,7 +9,8 @@ class CreateDictionaryEntityAction
 {
     public function __construct(
         private readonly EntityService $entities,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  string  $type  symptoms | meds | triggers

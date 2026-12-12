@@ -20,7 +20,8 @@ class DownloadExcelAction
      */
     public function __construct(
         private readonly MigraineExportService $export,
-    ) {}
+    ) {
+    }
 
     /**
      * Build an Excel download response for the requested report period.

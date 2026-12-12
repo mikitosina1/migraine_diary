@@ -12,7 +12,8 @@ class AttackPolicy
 
     public function __construct(
         private readonly ModuleAuthorization $authorization,
-    ) {}
+    ) {
+    }
 
     public function before(
         User $user,
@@ -28,6 +29,11 @@ class AttackPolicy
     public function viewAny(User $user): bool
     {
         return $this->can($user, 'view');
+    }
+
+    private function can(User $user, string $permission): bool
+    {
+        return $this->authorization->allows($user, self::MODULE, $permission);
     }
 
     public function view(
@@ -65,10 +71,5 @@ class AttackPolicy
     ): bool {
         return $this->can($user, 'update')
             && $attack->user_id === $user->id;
-    }
-
-    private function can(User $user, string $permission): bool
-    {
-        return $this->authorization->allows($user, self::MODULE, $permission);
     }
 }

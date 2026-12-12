@@ -55,7 +55,7 @@ class Calendar extends Component
             foreach ($attacks as $attack) {
                 $day = $attack->start_time->format('Y-m-d');
 
-                if (! isset($attacksByDay[$day])) {
+                if (!isset($attacksByDay[$day])) {
                     $attacksByDay[$day] = [];
                 }
 
@@ -69,7 +69,6 @@ class Calendar extends Component
             }
 
             $this->attacks = $attacksByDay;
-
         } catch (Exception $e) {
             $this->attacks = [];
             logger()->error('Error loading attacks: '.$e->getMessage());

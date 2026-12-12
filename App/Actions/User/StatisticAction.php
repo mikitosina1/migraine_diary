@@ -12,8 +12,9 @@ readonly class StatisticAction
 {
     public function __construct(
         private AttackFilterService $filterService,
-        private StatisticService    $statistics,
-    ) {}
+        private StatisticService $statistics,
+    ) {
+    }
 
     /**
      * @return array{filters: array{range: string, pain_level: string}, summary: array, chart: array}

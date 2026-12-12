@@ -23,6 +23,6 @@ class CalendarAttackRequest extends FormRequest
 
     public function getMonth(): string
     {
-        return (string) $this->validated('month');
+        return (string)$this->validated('month');
     }
 }

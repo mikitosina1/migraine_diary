@@ -20,7 +20,8 @@ readonly class DownloadPdfAction
     public function __construct(
         private MigraineExportService $export,
         private PdfExportService $pdfExport,
-    ) {}
+    ) {
+    }
 
     /**
      * Build a PDF download response for the requested report period.

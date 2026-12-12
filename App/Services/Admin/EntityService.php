@@ -18,6 +18,15 @@ use Throwable;
  */
 class EntityService
 {
+    public function listAll(): array
+    {
+        return [
+            'symptoms' => $this->listEntities('symptoms'),
+            'triggers' => $this->listEntities('triggers'),
+            'meds' => $this->listEntities('meds'),
+        ];
+    }
+
     /**
      * Find an entity by type and ID.
      *
@@ -34,26 +43,6 @@ class EntityService
             ->get();
     }
 
-    public function listAll(): array
-    {
-        return [
-            'symptoms' => $this->listEntities('symptoms'),
-            'triggers' => $this->listEntities('triggers'),
-            'meds' => $this->listEntities('meds'),
-        ];
-    }
-
-    /**
-     * Find an entity by type and ID.
-     */
-    public function findEntity(string $type, int $id): mixed
-    {
-        /** @var $modelClass Symptom|Trigger|Med */
-        $modelClass = $this->getModelByType($type);
-
-        return $modelClass::with('translations')->findOrFail($id);
-    }
-
     /**
      * get model class by type
      */
@@ -65,7 +54,7 @@ class EntityService
             'meds' => Med::class,
         ];
 
-        if (! isset($map[$type])) {
+        if (!isset($map[$type])) {
             abort(404, 'Unknown type');
         }
 
@@ -161,6 +150,17 @@ class EntityService
 
             return $model->load('translations');
         });
+    }
+
+    /**
+     * Find an entity by type and ID.
+     */
+    public function findEntity(string $type, int $id): mixed
+    {
+        /** @var $modelClass Symptom|Trigger|Med */
+        $modelClass = $this->getModelByType($type);
+
+        return $modelClass::with('translations')->findOrFail($id);
     }
 
     /**

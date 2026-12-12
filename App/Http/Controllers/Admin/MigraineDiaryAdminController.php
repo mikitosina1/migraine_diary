@@ -22,7 +22,8 @@ class MigraineDiaryAdminController extends Controller
 {
     public function __construct(
         private readonly EntityService $entityService
-    ) {}
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -59,12 +60,15 @@ class MigraineDiaryAdminController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param string $type type of model
+     * @param  string  $type  type of model
+     *
      * @throws Throwable
      */
     public function store(StoreEntityRequest $request, string $type): JsonResponse
     {
-        return response()->json(['success' => true, 'item' => $this->entityService->createEntity($type, $request->validated())]);
+        return response()->json(
+            ['success' => true, 'item' => $this->entityService->createEntity($type, $request->validated())]
+        );
     }
 
     /**
@@ -78,8 +82,9 @@ class MigraineDiaryAdminController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param string $type type of model
-     * @param int $id id of record
+     * @param  string  $type  type of model
+     * @param  int  $id  id of record
+     *
      * @throws Throwable
      */
     public function update(UpdateEntityRequest $request, string $type, int $id): JsonResponse

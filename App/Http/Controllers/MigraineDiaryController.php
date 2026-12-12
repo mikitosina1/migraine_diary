@@ -17,7 +17,8 @@ class MigraineDiaryController extends Controller
     public function __construct(
         private readonly AttackFilterService $filterService,
         private readonly AttackListRepository $listRepository
-    ) {}
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -32,7 +33,10 @@ class MigraineDiaryController extends Controller
 
         // For AJAX requests, return only the list partial
         if ($request->ajax()) {
-            return view('migrainediary::components.attacks-'.$container, compact('attacks', 'currentRange', 'painLevel', 'chartData'));
+            return view(
+                'migrainediary::components.attacks-'.$container,
+                compact('attacks', 'currentRange', 'painLevel', 'chartData')
+            );
         }
 
         // For full page requests
@@ -99,7 +103,7 @@ class MigraineDiaryController extends Controller
         $locale = $request->header('Accept-Language') ?? app()->getLocale();
         $locale = substr($locale, 0, 2);
 
-        if (! in_array($locale, ['en', 'de', 'ru'])) {
+        if (!in_array($locale, ['en', 'de', 'ru'])) {
             $locale = 'en'; // basic locale fallback
         }
 

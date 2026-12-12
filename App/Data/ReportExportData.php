@@ -12,7 +12,8 @@ class ReportExportData
      */
     public function __construct(
         public readonly string $period,
-    ) {}
+    ) {
+    }
 
     /**
      * Create export DTO from a validated period/range value.

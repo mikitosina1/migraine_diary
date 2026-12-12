@@ -8,7 +8,8 @@ class ListAllDictionaryEntitiesAction
 {
     public function __construct(
         private readonly EntityService $entities,
-    ) {}
+    ) {
+    }
 
     public function execute(): array
     {

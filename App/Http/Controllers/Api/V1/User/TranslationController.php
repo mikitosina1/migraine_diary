@@ -15,6 +15,7 @@ class TranslationController extends Controller
      * Resolve the requested locale and return module translation strings.
      *
      * @param  Request  $request  HTTP request with optional Accept-Language header.
+     *
      * @return JsonResponse JSON response containing translations and locale metadata.
      */
     public function __invoke(
@@ -22,7 +23,7 @@ class TranslationController extends Controller
     ): JsonResponse {
         $locale = substr($request->header('Accept-Language', app()->getLocale()), 0, 2);
 
-        if (! in_array($locale, ['en', 'de', 'ru'], true)) {
+        if (!in_array($locale, ['en', 'de', 'ru'], true)) {
             $locale = 'en';
         }
 

@@ -9,7 +9,8 @@ class ListDictionaryEntitiesAction
 {
     public function __construct(
         private readonly EntityService $entities,
-    ) {}
+    ) {
+    }
 
     public function execute(string $type): Collection
     {

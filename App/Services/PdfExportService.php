@@ -4,6 +4,8 @@ namespace Modules\MigraineDiary\App\Services;
 
 use TCPDF;
 
+use function is_array;
+
 /**
  * Renders migraine report rows into a PDF binary string.
  */
@@ -14,6 +16,7 @@ class PdfExportService
      *
      * @param  list<array<string, mixed>>  $rows  Flat report rows.
      * @param  string  $period  Period label/key included in the PDF heading.
+     *
      * @return string Raw PDF binary content.
      */
     public function generate(array $rows, string $period, string $firstName = '', string $lastName = ''): string
@@ -21,7 +24,7 @@ class PdfExportService
         $pdf = new TCPDF('L', 'mm', 'A4', true, 'UTF-8', false);
         $locale = app()->getLocale();
         $labels = trans('migrainediary::migraine_diary.pdf_report', [], $locale);
-        if (! \is_array($labels)) {
+        if (!is_array($labels)) {
             $labels = [];
         }
         $pdf->SetCreator(config('app.name', 'Migraine Diary'));
@@ -35,10 +38,17 @@ class PdfExportService
         $pdf->SetFont('dejavusans', '', 9);
 
         $profile = trans('migrainediary::migraine_diary.report_profile', [], $locale);
-        if (! \is_array($profile)) {
+        if (!is_array($profile)) {
             $profile = [];
         }
-        $pdf->writeHTML($this->buildHtml($rows, $period, $labels, $profile, $firstName, $lastName), true, false, true, false, '');
+        $pdf->writeHTML(
+            $this->buildHtml($rows, $period, $labels, $profile, $firstName, $lastName),
+            true,
+            false,
+            true,
+            false,
+            ''
+        );
 
         return $pdf->Output('', 'S');
     }
@@ -48,14 +58,23 @@ class PdfExportService
      *
      * @param  list<array<string, mixed>>  $rows  Flat report rows.
      * @param  string  $period  Period label/key included in the report.
+     *
      * @return string Safe HTML table markup.
      */
-    private function buildHtml(array $rows, string $period, array $labels, array $profile, string $firstName, string $lastName): string
-    {
-        $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    private function buildHtml(
+        array $rows,
+        string $period,
+        array $labels,
+        array $profile,
+        string $firstName,
+        string $lastName
+    ): string {
+        $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $periodLabel = $labels['periods'][$period] ?? $period;
         $title = $labels['title'] ?? 'Migraine Report';
-        $html = '<h2>'.$escape($title).'</h2><p><strong>'.$escape($labels['period'] ?? 'Period').':</strong> '.$escape($periodLabel).'</p>';
+        $html = '<h2>'.$escape($title).'</h2><p><strong>'.$escape($labels['period'] ?? 'Period').':</strong> '.$escape(
+                $periodLabel
+            ).'</p>';
         $html .= '<p><strong>'.$escape($profile['name'] ?? 'First name').':</strong> '.$escape($firstName)
             .' &nbsp; <strong>'.$escape($profile['lastname'] ?? 'Last name').':</strong> '.$escape($lastName).'</p>';
 
@@ -83,7 +102,7 @@ class PdfExportService
         foreach ($rows as $row) {
             $html .= '<tr>';
             foreach ($columns as $key => $label) {
-                $value = (string) ($row[$key] ?? '');
+                $value = (string)($row[$key] ?? '');
                 $html .= '<td>'.$escape($value).'</td>';
             }
             $html .= '</tr>';

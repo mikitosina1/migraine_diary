@@ -15,8 +15,9 @@ class DashboardController extends Controller
     /**
      * Build the dashboard payload (active attack, recent list, dictionaries, statistics).
      *
-     * @param Request $request
-     * @param DashboardDataAction $action
+     * @param  Request  $request
+     * @param  DashboardDataAction  $action
+     *
      * @return DashboardResource
      */
     public function __invoke(

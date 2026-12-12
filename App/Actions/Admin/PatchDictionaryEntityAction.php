@@ -9,7 +9,8 @@ class PatchDictionaryEntityAction
 {
     public function __construct(
         private readonly EntityService $entities,
-    ) {}
+    ) {
+    }
 
     public function execute(string $type, int $id, array $data): Model
     {

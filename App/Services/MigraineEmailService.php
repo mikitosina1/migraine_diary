@@ -25,7 +25,13 @@ class MigraineEmailService
         $range = $dateService->getRange($data['period']);
         $range = $range[0]->format('d.m.Y').' - '.$range[1]->format('d.m.Y');
 
-        $mailable = new MigraineReportMailable($reportData, $template, $range, $data['user_name'], $data['user_lastname']);
+        $mailable = new MigraineReportMailable(
+            $reportData,
+            $template,
+            $range,
+            $data['user_name'],
+            $data['user_lastname']
+        );
 
         $mailable->attachExcel($reportData);
 
