@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\SetApiLocale;
+use Illuminate\Support\Facades\Route;
 use Modules\MigraineDiary\App\Http\Controllers\Api\V1\Admin\DictionaryController as AdminDictionaryController;
 use Modules\MigraineDiary\App\Http\Controllers\Api\V1\User\AttackController;
 use Modules\MigraineDiary\App\Http\Controllers\Api\V1\User\DashboardController;
