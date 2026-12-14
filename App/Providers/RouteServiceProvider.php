@@ -28,8 +28,6 @@ class RouteServiceProvider extends ServiceProvider
     public function map(): void
     {
         $this->mapApiRoutes();
-
-        $this->mapWebRoutes();
     }
 
     /**
@@ -45,15 +43,4 @@ class RouteServiceProvider extends ServiceProvider
             ->group(module_path('MigraineDiary', '/routes/api.php'));
     }
 
-    /**
-     * Define the "web" routes for the application.
-     *
-     * These routes all receive session state, CSRF protection, etc.
-     */
-    protected function mapWebRoutes(): void
-    {
-        Route::middleware('web')
-            ->namespace($this->moduleNamespace)
-            ->group(module_path('MigraineDiary', '/routes/web.php'));
-    }
 }

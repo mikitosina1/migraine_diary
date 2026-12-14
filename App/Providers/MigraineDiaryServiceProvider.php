@@ -3,13 +3,8 @@
 namespace Modules\MigraineDiary\App\Providers;
 
 use App\Services\ModuleSettingsInitializer;
-use Illuminate\Contracts\Container\BindingResolutionException;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use Livewire\Livewire;
-use Modules\MigraineDiary\App\Livewire\Calendar;
 use Modules\MigraineDiary\App\Models\Attack;
 use Modules\MigraineDiary\App\Policies\AttackPolicy;
 use Modules\MigraineDiary\App\Repositories\AttackRepository;
@@ -27,42 +22,18 @@ class MigraineDiaryServiceProvider extends ServiceProvider
     /**
      * Boot the application events.
      *
-     * @throws BindingResolutionException
      */
     public function boot(): void
     {
-        $this->registerCommands();
-        $this->registerCommandSchedules();
         $this->registerTranslations();
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/migrations'));
-        $this->loadViewsFrom(__DIR__.'/../../resources/views', $this->moduleNameLower);
-        $this->registerComponents();
 
         Gate::policy(Attack::class, AttackPolicy::class);
 
         $this->app->make(ModuleSettingsInitializer::class)
             ->initialize($this->moduleName, 'migraine-diary');
-    }
-
-    /**
-     * Register commands in the format of Command::class
-     */
-    protected function registerCommands(): void
-    {
-        // $this->commands([]);
-    }
-
-    /**
-     * Register command Schedules.
-     */
-    protected function registerCommandSchedules(): void
-    {
-        // $this->app->booted(function () {
-        //     $schedule = $this->app->make(Schedule::class);
-        //     $schedule->command('inspire')->hourly();
-        // });
     }
 
     /**
@@ -98,62 +69,10 @@ class MigraineDiaryServiceProvider extends ServiceProvider
      */
     public function registerViews(): void
     {
-        $viewPath = resource_path('views/modules/'.$this->moduleNameLower);
-        $sourcePath = module_path($this->moduleName, 'resources/views');
-
-        $this->publishes([$sourcePath => $viewPath], ['views', $this->moduleNameLower.'-module-views']);
-
-        $this->loadViewsFrom(array_merge($this->getPublishableViewPaths(), [$sourcePath]), $this->moduleNameLower);
-
-        $componentNamespace = str_replace(
-            '/',
-            '\\',
-            config('modules.namespace').'\\'.$this->moduleName.'\\'.config(
-                'modules.paths.generator.component-class.path'
-            )
+        $this->loadViewsFrom(
+            module_path($this->moduleName, 'resources/views'),
+            $this->moduleNameLower
         );
-        Blade::componentNamespace($componentNamespace, $this->moduleNameLower);
-    }
-
-    private function getPublishableViewPaths(): array
-    {
-        $paths = [];
-        foreach (config('view.paths') as $path) {
-            if (is_dir($path.'/modules/'.$this->moduleNameLower)) {
-                $paths[] = $path.'/modules/'.$this->moduleNameLower;
-            }
-        }
-
-        return $paths;
-    }
-
-    /**
-     * Register components
-     *
-     * @throws BindingResolutionException
-     */
-    protected function registerComponents(): void
-    {
-        Blade::component('migrainediary::components.modal', 'user-migraine-modal');
-
-        Livewire::component(
-            'migrainediary.migraine-calendar',
-            Calendar::class
-        );
-
-        View::composer('migrainediary::user.dashboard-block', function ($view) {
-            $user = auth()->user();
-
-            $thisMonth = Attack::where('user_id', $user->id)
-                ->whereYear('created_at', now()->year)
-                ->whereMonth('created_at', now()->month)
-                ->orderByDesc('created_at')
-                ->get();
-
-            $activeAttacks = $thisMonth->where('end_time', null);
-
-            $view->with(compact('thisMonth', 'activeAttacks'));
-        });
     }
 
     /**

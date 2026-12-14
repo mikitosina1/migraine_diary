@@ -12,12 +12,5 @@
         "Modules\\MigraineDiary\\App\\Providers\\MigraineDiaryServiceProvider"
     ],
     "files": [],
-    "admin_actions": [
-        {
-            "route": "admin.migraine-diary.index",
-            "label": "migrainediary::admin.config_diary",
-            "icon": "📔"
-        }
-    ],
     "version": "0.0.1"
 }
