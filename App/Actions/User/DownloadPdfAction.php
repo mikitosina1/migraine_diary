@@ -32,7 +32,7 @@ readonly class DownloadPdfAction
     public function execute(User $user, ReportExportData $data): Response
     {
         $rows = $this->export->prepareData($user, $data->period);
-        $content = $this->pdfExport->generate($rows, $data->period, $user->name, $user->lastname);
+        $content = $this->pdfExport->generate($rows, $data->period, $user->name, $user->lastname ?? '');
         $filename = 'migraine-report-'.now()->format('Y-m-d_His').'.pdf';
 
         return response($content, 200, [
