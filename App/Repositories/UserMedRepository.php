@@ -2,40 +2,57 @@
 
 namespace Modules\MigraineDiary\App\Repositories;
 
-use Modules\MigraineDiary\App\Models\UserMed;
 use Illuminate\Support\Collection;
+use Modules\MigraineDiary\App\Models\UserMed;
 
 /**
  * Class UserMedRepository
  */
 class UserMedRepository
 {
-	public function getForUser(int $userId): Collection
-	{
-		return UserMed::getForUser($userId);
-	}
+    public function getForUser(int $userId): Collection
+    {
+        return UserMed::getForUser($userId);
+    }
 
-	public function processUserMeds(array $existingIds, array $newNames, int $userId): array
-	{
-		$newIds = [];
+    public function processUserMeds(array $existingIds, array $newNames, int $userId): array
+    {
+        $existingIds = $this->filterIdsForUser($existingIds, $userId);
+        $newIds = $this->createNewMeds($newNames, $userId);
 
-		foreach ($newNames as $name) {
-			if (empty(trim($name))) continue;
+        return array_merge($existingIds, $newIds);
+    }
 
-			$med = UserMed::firstOrCreate(
-				['user_id' => $userId, 'name' => trim($name)],
-				['name' => trim($name)]
-			);
-			$newIds[] = $med->id;
-		}
+    public function filterIdsForUser(array $ids, int $userId): array
+    {
+        return UserMed::query()
+            ->where('user_id', $userId)
+            ->whereIn('id', $ids)
+            ->pluck('id')
+            ->all();
+    }
 
-		return array_merge($existingIds, $newIds);
-	}
+    private function createNewMeds(array $names, int $userId): array
+    {
+        $ids = [];
 
-	public function deleteUnusedForUser(int $userId): void
-	{
-		UserMed::where('user_id', $userId)
-			->doesntHave('attacks')
-			->delete();
-	}
+        foreach ($names as $name) {
+            $name = trim($name);
+
+            if ($name === '') {
+                continue;
+            }
+
+            $med = UserMed::firstOrCreate(
+                [
+                    'user_id' => $userId,
+                    'name' => $name,
+                ]
+            );
+
+            $ids[] = $med->id;
+        }
+
+        return $ids;
+    }
 }

@@ -2,42 +2,54 @@
 
 namespace Modules\MigraineDiary\App\Repositories;
 
-use Modules\MigraineDiary\App\Models\UserSymptom;
 use Illuminate\Support\Collection;
+use Modules\MigraineDiary\App\Models\UserSymptom;
 
 class UserSymptomRepository
 {
-	public function getForUser(int $userId): Collection
-	{
-		return UserSymptom::getForUser($userId);
-	}
+    public function getForUser(int $userId): Collection
+    {
+        return UserSymptom::getForUser($userId);
+    }
 
-	public function processUserSymptoms(array $existingIds, array $newNames, int $userId): array
-	{
-		$newIds = [];
+    public function processUserSymptoms(array $existingIds, array $newNames, int $userId): array
+    {
+        $existingIds = $this->filterIdsForUser($existingIds, $userId);
+        $newIds = $this->createNewSymptoms($newNames, $userId);
 
-		foreach ($newNames as $name) {
-			if (empty(trim($name))) continue;
+        return array_merge($existingIds, $newIds);
+    }
 
-			$symptom = UserSymptom::firstOrCreate(
-				['user_id' => $userId, 'name' => trim($name)],
-				['name' => trim($name)]
-			);
-			$newIds[] = $symptom->id;
-		}
+    public function filterIdsForUser(array $ids, int $userId): array
+    {
+        return UserSymptom::query()
+            ->where('user_id', $userId)
+            ->whereIn('id', $ids)
+            ->pluck('id')
+            ->all();
+    }
 
-		return array_merge($existingIds, $newIds);
-	}
+    private function createNewSymptoms(array $names, int $userId): array
+    {
+        $ids = [];
 
-	public function findForUser(int $id, int $userId): ?UserSymptom
-	{
-		return UserSymptom::where('user_id', $userId)->find($id);
-	}
+        foreach ($names as $name) {
+            $name = trim($name);
 
-	public function deleteUnusedForUser(int $userId): void
-	{
-		UserSymptom::where('user_id', $userId)
-			->doesntHave('attacks')
-			->delete();
-	}
+            if ($name === '') {
+                continue;
+            }
+
+            $symptom = UserSymptom::firstOrCreate(
+                [
+                    'user_id' => $userId,
+                    'name' => $name,
+                ]
+            );
+
+            $ids[] = $symptom->id;
+        }
+
+        return $ids;
+    }
 }

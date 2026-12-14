@@ -2,37 +2,54 @@
 
 namespace Modules\MigraineDiary\App\Repositories;
 
-use Modules\MigraineDiary\App\Models\UserTrigger;
 use Illuminate\Support\Collection;
+use Modules\MigraineDiary\App\Models\UserTrigger;
 
 class UserTriggerRepository
 {
-	public function getForUser(int $userId): Collection
-	{
-		return UserTrigger::getForUser($userId);
-	}
+    public function getForUser(int $userId): Collection
+    {
+        return UserTrigger::getForUser($userId);
+    }
 
-	public function processUserTriggers(array $existingIds, array $newNames, int $userId): array
-	{
-		$newIds = [];
+    public function processUserTriggers(array $existingIds, array $newNames, int $userId): array
+    {
+        $existingIds = $this->filterIdsForUser($existingIds, $userId);
+        $newIds = $this->createNewTriggers($newNames, $userId);
 
-		foreach ($newNames as $name) {
-			if (empty(trim($name))) continue;
+        return array_merge($existingIds, $newIds);
+    }
 
-			$trigger = UserTrigger::firstOrCreate(
-				['user_id' => $userId, 'name' => trim($name)],
-				['name' => trim($name)]
-			);
-			$newIds[] = $trigger->id;
-		}
+    public function filterIdsForUser(array $ids, int $userId): array
+    {
+        return UserTrigger::query()
+            ->where('user_id', $userId)
+            ->whereIn('id', $ids)
+            ->pluck('id')
+            ->all();
+    }
 
-		return array_merge($existingIds, $newIds);
-	}
+    private function createNewTriggers(array $names, int $userId): array
+    {
+        $ids = [];
 
-	public function deleteUnusedForUser(int $userId): void
-	{
-		UserTrigger::where('user_id', $userId)
-			->doesntHave('attacks')
-			->delete();
-	}
+        foreach ($names as $name) {
+            $name = trim($name);
+
+            if ($name === '') {
+                continue;
+            }
+
+            $trigger = UserTrigger::firstOrCreate(
+                [
+                    'user_id' => $userId,
+                    'name' => $name,
+                ]
+            );
+
+            $ids[] = $trigger->id;
+        }
+
+        return $ids;
+    }
 }
