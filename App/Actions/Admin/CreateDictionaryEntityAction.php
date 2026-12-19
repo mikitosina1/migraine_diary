@@ -5,12 +5,11 @@ namespace Modules\MigraineDiary\App\Actions\Admin;
 use Illuminate\Database\Eloquent\Model;
 use Modules\MigraineDiary\App\Services\Admin\EntityService;
 
-class CreateDictionaryEntityAction
+readonly class CreateDictionaryEntityAction
 {
     public function __construct(
-        private readonly EntityService $entities,
-    ) {
-    }
+        private EntityService $entities,
+    ) {}
 
     /**
      * @param  string  $type  symptoms | meds | triggers

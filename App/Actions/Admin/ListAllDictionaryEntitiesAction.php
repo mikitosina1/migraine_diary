@@ -4,10 +4,10 @@ namespace Modules\MigraineDiary\App\Actions\Admin;
 
 use Modules\MigraineDiary\App\Services\Admin\EntityService;
 
-class ListAllDictionaryEntitiesAction
+readonly class ListAllDictionaryEntitiesAction
 {
     public function __construct(
-        private readonly EntityService $entities,
+        private EntityService $entities,
     ) {
     }
 

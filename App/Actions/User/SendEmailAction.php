@@ -9,15 +9,14 @@ use Modules\MigraineDiary\App\Services\MigraineEmailService;
 /**
  * Sends a migraine report to the user or their doctor by email.
  */
-class SendEmailAction
+readonly class SendEmailAction
 {
     /**
      * @param  MigraineEmailService  $email  Service responsible for building and sending report emails.
      */
     public function __construct(
-        private readonly MigraineEmailService $email,
-    ) {
-    }
+        private MigraineEmailService $email,
+    ) {}
 
     /**
      * Send the report according to validated email delivery options.

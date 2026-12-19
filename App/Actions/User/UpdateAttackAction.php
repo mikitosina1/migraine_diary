@@ -10,12 +10,11 @@ use Throwable;
 /**
  * Application action that updates an existing attack and returns it with relations loaded.
  */
-class UpdateAttackAction
+readonly class UpdateAttackAction
 {
     public function __construct(
-        private readonly AttackService $attackService,
-    ) {
-    }
+        private AttackService $attackService,
+    ) {}
 
     /**
      * @param  Attack  $attack  Attack model to update.

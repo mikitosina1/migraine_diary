@@ -8,12 +8,11 @@ use Modules\MigraineDiary\App\Repositories\AttackRepository;
 /**
  * Application action that removes an attack record from storage.
  */
-class DeleteAttackAction
+readonly class DeleteAttackAction
 {
     public function __construct(
-        private readonly AttackRepository $attacks,
-    ) {
-    }
+        private AttackRepository $attacks,
+    ) {}
 
     /**
      * @param  Attack  $attack  Attack model to delete permanently.

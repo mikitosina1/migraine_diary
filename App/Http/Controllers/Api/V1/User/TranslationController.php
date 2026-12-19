@@ -23,7 +23,7 @@ class TranslationController extends Controller
     ): JsonResponse {
         $locale = substr($request->header('Accept-Language', app()->getLocale()), 0, 2);
 
-        if (!in_array($locale, ['en', 'de', 'ru'], true)) {
+        if (!\in_array($locale, ['en', 'de', 'ru'], true)) {
             $locale = 'en';
         }
 

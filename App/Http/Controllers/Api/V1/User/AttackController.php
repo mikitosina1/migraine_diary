@@ -29,8 +29,7 @@ class AttackController extends Controller
 {
     public function __construct(
         private readonly AttackRepository $attacks,
-    ) {
-    }
+    ) {}
 
     /**
      * List all attacks for the current user.

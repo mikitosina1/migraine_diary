@@ -14,8 +14,7 @@ readonly class CreateAttackAction
 {
     public function __construct(
         private AttackService $attackService,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  CreateAttackData  $data  Validated input for the new attack.

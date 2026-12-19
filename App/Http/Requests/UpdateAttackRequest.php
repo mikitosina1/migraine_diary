@@ -4,6 +4,7 @@ namespace Modules\MigraineDiary\App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\MigraineDiary\App\Data\UpdateAttackData;
+use Modules\MigraineDiary\App\Http\Requests\Concerns\PreparesAttackInput;
 
 /**
  * UpdateAttackRequest
@@ -23,6 +24,8 @@ use Modules\MigraineDiary\App\Data\UpdateAttackData;
  */
 class UpdateAttackRequest extends FormRequest
 {
+    use PreparesAttackInput;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -90,21 +93,4 @@ class UpdateAttackRequest extends FormRequest
         return UpdateAttackData::fromArray($this->validated());
     }
 
-    /**
-     * Prepare the data for validation.
-     */
-    protected function prepareForValidation(): void
-    {
-        $this->merge([
-            'symptoms' => $this->symptoms ?: [],
-            'userSymptoms' => $this->userSymptoms ?: [],
-            'userSymptomsNew' => $this->userSymptomsNew ?: [],
-            'meds' => $this->meds ?: [],
-            'userMeds' => $this->userMeds ?: [],
-            'userMedsNew' => $this->userMedsNew ?: [],
-            'triggers' => $this->triggers ?: [],
-            'userTriggers' => $this->userTriggers ?: [],
-            'userTriggersNew' => $this->userTriggersNew ?: [],
-        ]);
-    }
 }

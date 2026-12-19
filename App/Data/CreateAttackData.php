@@ -36,8 +36,7 @@ readonly class CreateAttackData
         public array $meds,
         public array $userMeds,
         public array $userMedsNew,
-    ) {
-    }
+    ) {}
 
     /**
      * Create DTO from validated request payload.
@@ -61,7 +60,7 @@ readonly class CreateAttackData
     {
         return new self(
             startTime: $data['start_time'],
-            painLevel: (int)$data['pain_level'],
+            painLevel: (int) $data['pain_level'],
             notes: $data['notes'] ?? null,
             symptoms: $data['symptoms'],
             userSymptoms: $data['userSymptoms'],

@@ -34,8 +34,7 @@ readonly class UpdateAttackData
         public array $meds,
         public array $userMeds,
         public array $userMedsNew,
-    ) {
-    }
+    ) {}
 
     /**
      * Create DTO from validated request payload.

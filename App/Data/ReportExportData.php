@@ -5,13 +5,13 @@ namespace Modules\MigraineDiary\App\Data;
 /**
  * DTO for migraine report export (Excel / PDF).
  */
-class ReportExportData
+readonly class ReportExportData
 {
     /**
      * @param  string  $period  Supported period key: month, 3months, or year.
      */
     public function __construct(
-        public readonly string $period,
+        public string $period,
     ) {
     }
 

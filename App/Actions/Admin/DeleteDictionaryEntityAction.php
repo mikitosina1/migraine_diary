@@ -4,12 +4,11 @@ namespace Modules\MigraineDiary\App\Actions\Admin;
 
 use Modules\MigraineDiary\App\Services\Admin\EntityService;
 
-class DeleteDictionaryEntityAction
+readonly class DeleteDictionaryEntityAction
 {
     public function __construct(
-        private readonly EntityService $entities,
-    ) {
-    }
+        private EntityService $entities,
+    ) {}
 
     public function execute(string $type, int $id): void
     {

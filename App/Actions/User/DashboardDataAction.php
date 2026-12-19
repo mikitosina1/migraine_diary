@@ -19,8 +19,7 @@ readonly class DashboardDataAction
         private DictionaryService $dictionaryService,
         private StatisticService $statisticService,
         private AttackFilterService $filterService,
-    ) {
-    }
+    ) {}
 
     /**
      * @return array{

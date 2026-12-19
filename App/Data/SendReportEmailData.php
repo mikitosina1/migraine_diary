@@ -8,7 +8,7 @@ namespace Modules\MigraineDiary\App\Data;
  * Carries validated request data from the HTTP layer into the email report
  * use case without exposing the raw request object to services.
  */
-class SendReportEmailData
+readonly class SendReportEmailData
 {
     /**
      * @param  string  $recipientType  Recipient target: self or doctor.
@@ -19,12 +19,12 @@ class SendReportEmailData
      * @param  list<string>  $formats  Requested attachment formats.
      */
     public function __construct(
-        public readonly string $recipientType,
-        public readonly string $period,
-        public readonly ?string $doctorEmail,
-        public readonly ?string $userName,
-        public readonly ?string $userLastname,
-        public readonly array $formats,
+        public string $recipientType,
+        public string $period,
+        public ?string $doctorEmail,
+        public ?string $userName,
+        public ?string $userLastname,
+        public array $formats,
     ) {
     }
 

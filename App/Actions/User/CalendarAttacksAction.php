@@ -14,8 +14,7 @@ readonly class CalendarAttacksAction
 {
     public function __construct(
         private AttackRepository $attacks,
-    ) {
-    }
+    ) {}
 
     /**
      * @return Collection<int, Attack>

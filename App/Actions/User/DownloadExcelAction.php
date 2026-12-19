@@ -13,15 +13,14 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 /**
  * Builds and returns an Excel download for the user's migraine report.
  */
-class DownloadExcelAction
+readonly class DownloadExcelAction
 {
     /**
      * @param  MigraineExportService  $export  Service preparing report rows.
      */
     public function __construct(
-        private readonly MigraineExportService $export,
-    ) {
-    }
+        private MigraineExportService $export,
+    ) {}
 
     /**
      * Build an Excel download response for the requested report period.

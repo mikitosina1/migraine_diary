@@ -5,12 +5,11 @@ namespace Modules\MigraineDiary\App\Actions\Admin;
 use Illuminate\Database\Eloquent\Model;
 use Modules\MigraineDiary\App\Services\Admin\EntityService;
 
-class ShowDictionaryEntityAction
+readonly class ShowDictionaryEntityAction
 {
     public function __construct(
-        private readonly EntityService $entities,
-    ) {
-    }
+        private EntityService $entities,
+    ) {}
 
     public function execute(string $type, int $id): Model
     {
